@@ -830,3 +830,85 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
     transform: none;
   }
 }
+
+/* HCASE — INTRO MINIMALISTA */
+
+.intro-main {
+  background: #050505 !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+}
+
+.intro-main::before,
+.intro-main::after,
+.intro-main .intro-panels,
+.intro-main .intro-beam,
+.intro-main .intro-orbit,
+.intro-main .intro-corner,
+.intro-main .intro-main-footer {
+  display: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+.intro-main .intro-main-content {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+.intro-main .intro-overline,
+.intro-main .intro-main-tagline {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+.intro-main .intro-main-logo {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  text-shadow: 0 0 25px rgba(255,255,255,.12) !important;
+  letter-spacing: .12em !important;
+}
+
+.intro-main .intro-main-logo b,
+.intro-main .intro-main-logo span {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+.intro-main .intro-main-rule {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: scaleX(1) !important;
+  box-shadow: none !important;
+}
+
+.intro-main .intro-build {
+  opacity: 1 !important;
+  animation: none !important;
+  margin-top: 45px !important;
+}
+
+.intro-main .intro-build-track {
+  background: rgba(255,255,255,.13) !important;
+  height: 2px !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.intro-main .intro-build-track i {
+  animation: none !important;
+  width: 0;
+  background: #fff !important;
+  box-shadow: 0 0 10px rgba(255,255,255,.35) !important;
+}
+
+.intro-main.hide {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity .5s ease, visibility .5s ease !important;
+}
