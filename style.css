@@ -724,3 +724,109 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
     transform: none !important;
   }
 }
+
+/* =================================
+   HCASE — PURE CUBE INTRO
+   ================================= */
+
+.intro-main {
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  background: #050505 !important;
+  isolation: isolate;
+  transition: opacity .5s ease, visibility .5s ease !important;
+}
+
+.intro-main::before,
+.intro-main::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+  background: none !important;
+  filter: none !important;
+}
+
+.intro-main > :not(.intro-cube-word) {
+  display: none !important;
+}
+
+.intro-cube-word {
+  --cube-size: clamp(5px, 1.5vw, 10px);
+
+  display: grid;
+  grid-template-columns: repeat(29, var(--cube-size));
+  grid-template-rows: repeat(7, var(--cube-size));
+  gap: clamp(1px, .35vw, 3px);
+
+  width: max-content;
+  height: max-content;
+}
+
+.hcase-cube {
+  display: block;
+  width: var(--cube-size);
+  height: var(--cube-size);
+
+  opacity: 0;
+  border-radius: 1px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #d9dee4 48%,
+    #89939e
+  );
+
+  border: 1px solid rgba(255,255,255,.65);
+
+  box-shadow:
+    1px 1px 0 #737d88,
+    2px 2px 0 rgba(50,55,62,.9);
+
+  animation:
+    hcase-cube-assemble .9s cubic-bezier(.16,1,.3,1) both;
+
+  animation-delay: var(--delay);
+}
+
+@keyframes hcase-cube-assemble {
+  0% {
+    opacity: 0;
+    transform:
+      translate3d(var(--start-x),var(--start-y),0)
+      rotate(100deg)
+      scale(.45);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0,0,0) rotate(0) scale(1);
+  }
+}
+
+.intro-main.hide {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity .5s ease, visibility .5s ease !important;
+}
+
+@media (max-width: 480px) {
+  .intro-cube-word {
+    --cube-size: clamp(4px, 1.35vw, 7px);
+    gap: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcase-cube {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
