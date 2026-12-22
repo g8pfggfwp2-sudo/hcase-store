@@ -1,7 +1,9 @@
 
+
 const intro = document.getElementById('intro');
 const navbar = document.querySelector('.navbar');
 const isMainIntro = !!(intro && intro.classList.contains('intro-main'));
+
 let introFinished = false;
 
 function finishIntro() {
@@ -14,19 +16,19 @@ function finishIntro() {
 
   setTimeout(() => {
     if (navbar) navbar.classList.add('is-assembled');
-  }, isMainIntro ? 350 : 300);
+  }, isMainIntro ? 450 : 350);
 }
 
 window.addEventListener('load', () => {
-  setTimeout(finishIntro, isMainIntro ? 3300 : 1200);
+  setTimeout(finishIntro, isMainIntro ? 7200 : 1550);
 }, { once: true });
 
-setTimeout(finishIntro, isMainIntro ? 4500 : 4000);
+setTimeout(finishIntro, isMainIntro ? 9000 : 4000);
 
 if (isMainIntro) {
   const percent = document.querySelector('.intro-percent');
   const started = performance.now();
-  const duration = 3000;
+  const duration = 6800;
 
   function updateIntroProgress(now) {
     if (introFinished) return;
@@ -47,6 +49,7 @@ if (isMainIntro) {
 
   requestAnimationFrame(updateIntroProgress);
 }
+
 
 
 const menuToggle=document.getElementById('menuToggle');
