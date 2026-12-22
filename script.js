@@ -100,3 +100,120 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   },{passive:true});
  });
 }
+
+/* HCASE — Sistema de efeitos sonoros */
+(() => {
+  let audioContext = null;
+  let soundEnabled = true;
+
+  try {
+    soundEnabled = localStorage.getItem('hcase-sound') !== 'off';
+  } catch (e) {}
+
+  function unlockAudio() {
+    if (!audioContext) {
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) return;
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }
+
+  function playClick() {
+    if (!soundEnabled) return;
+
+    unlockAudio();
+    if (!audioContext) return;
+
+    const play = () => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(720, audioContext.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(
+        430,
+        audioContext.currentTime + 0.055
+      );
+
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(
+        0.045,
+        audioContext.currentTime + 0.008
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + 0.075
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.08);
+    };
+
+    if (audioContext.state === 'running') {
+      play();
+    } else {
+      audioContext.resume().then(play).catch(() => {});
+    }
+  }
+
+  // Botão para controlar os efeitos sonoros
+  const soundButton = document.createElement('button');
+  soundButton.id = 'hcaseSoundToggle';
+  soundButton.type = 'button';
+
+  function updateSoundButton() {
+    soundButton.textContent = soundEnabled ? 'SOM ON' : 'SOM OFF';
+    soundButton.setAttribute(
+      'aria-label',
+      soundEnabled ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'
+    );
+    soundButton.setAttribute('aria-pressed', String(soundEnabled));
+  }
+
+  updateSoundButton();
+
+  soundButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+
+    soundEnabled = !soundEnabled;
+
+    try {
+      localStorage.setItem(
+        'hcase-sound',
+        soundEnabled ? 'on' : 'off'
+      );
+    } catch (e) {}
+
+    updateSoundButton();
+
+    if (soundEnabled) playClick();
+  });
+
+  document.body.appendChild(soundButton);
+
+  // Libera o áudio após a primeira interação do visitante
+  document.addEventListener('pointerdown', unlockAudio, {
+    once: true,
+    capture: true
+  });
+
+  // Efeito nos botões e controles clicáveis
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest(
+      'button:not(#hcaseSoundToggle), input[type="button"], input[type="submit"], a.button, a.btn, a[role="button"]'
+    );
+
+    if (!target || target.disabled) return;
+
+    playClick();
+  });
+})();
