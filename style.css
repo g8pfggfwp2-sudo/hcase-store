@@ -398,59 +398,7 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
 .navbar.is-assembled .account-link{opacity:1;transform:none;transition:opacity .6s .12s,transform .7s .12s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:680px){.account-link{min-height:34px;padding:0 13px;font-size:9px;letter-spacing:.13em}}
 
-/* HCASE — Botão de efeitos sonoros */
-#hcaseSoundToggle {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9999;
 
-  padding: 11px 15px;
-  border: 1px solid rgba(220, 225, 235, .35);
-  border-radius: 30px;
-
-  background: rgba(12, 12, 14, .88);
-  color: #f2f2f2;
-
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-
-  transition:
-    background .25s ease,
-    border-color .25s ease,
-    transform .25s ease,
-    opacity .25s ease;
-}
-
-#hcaseSoundToggle:hover {
-  background: #242424;
-  border-color: rgba(255, 255, 255, .75);
-  transform: translateY(-3px);
-}
-
-#hcaseSoundToggle:active {
-  transform: scale(.94);
-}
-
-@media (max-width: 600px) {
-  #hcaseSoundToggle {
-    right: 13px;
-    bottom: 13px;
-    padding: 10px 13px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #hcaseSoundToggle {
-    transition: none;
-  }
-}
 
 /* HCASE — INTRO CINEMATIC */
 
