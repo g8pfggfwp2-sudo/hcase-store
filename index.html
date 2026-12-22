@@ -60,6 +60,42 @@
  <div class="footer-links"><a href="index.html">Início</a><a href="produtos.html">Produtos</a><a href="anime.html">Action Figures</a><a href="funko-pops.html">Funko Pops</a><a href="games.html">Games</a><a href="cubos-magicos.html">Cubos Mágicos</a><a href="sobre.html">Sobre</a><a href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl" target="_blank" rel="noopener">Instagram <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div><div class="footer-location"><div class="eyebrow">NOSSA LOCALIZAÇÃO</div><h3>Shopping D</h3><p>Av. Cruzeiro do Sul, 1100 — Canindé<br>São Paulo — SP, 03033-020</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+D+Av.+Cruzeiro+do+Sul+1100+Caninde+Sao+Paulo+SP" target="_blank" rel="noopener">Ver localização <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
  <div class="footer-bottom"><span>© 2026 HCASE — ALL RIGHTS RESERVED</span><span>Feito com atenção aos detalhes.</span></div>
 </div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script src="script.js"></script>
-<script>document.querySelectorAll('.nav-links a').forEach(a=>{if(a.dataset.page==='inicio')a.classList.add('active')})</script>
-</body></html>
+
+<script>
+(() => {
+  const link = document.getElementById('accountNavLink');
+  const cfg = window.HCASE_SUPABASE_CONFIG || {};
+
+  if (!link || !window.supabase || !cfg.url || !cfg.anonKey) return;
+
+  const client = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+  function updateAccount(session) {
+    if (session) {
+      link.textContent = 'MINHA CONTA';
+      link.href = 'conta.html';
+    } else {
+      link.textContent = 'ENTRAR';
+      link.href = 'auth.html';
+    }
+  }
+
+  client.auth.getSession().then(({ data, error }) => {
+    if (!error) updateAccount(data.session);
+  });
+
+  client.auth.onAuthStateChange((event, session) => {
+    updateAccount(session);
+  });
+})();
+
+document.querySelectorAll('.nav-links a').forEach(a => {
+  if (a.dataset.page === 'inicio') a.classList.add('active');
+});
+</script>
+</body>
+</html>
