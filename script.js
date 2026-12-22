@@ -125,65 +125,61 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
  });
 }
 
-
 /* HCASE — Sistema de cliques automáticos */
 (() => {
-  let audioContext = null;
+  let audioContext;
 
-  function unlockAudio() {
+  function getAudio() {
     if (!audioContext) {
-      const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-
-      if (!AudioContextClass) return;
-
-      audioContext = new AudioContextClass();
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return null;
+      audioContext = new Audio();
     }
+    return audioContext;
+  }
 
-    if (audioContext.state === 'suspended') {
-      audioContext.resume().catch(() => {});
+  async function playClick() {
+    const ctx = getAudio();
+    if (!ctx) return;
+
+    try {
+      if (ctx.state !== 'running') {
+        await ctx.resume();
+      }
+
+      const now = ctx.currentTime;
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(850, now);
+      oscillator.frequency.exponentialRampToValueAtTime(500, now + 0.06);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+
+      oscillator.start(now);
+      oscillator.stop(now + 0.11);
+    } catch (error) {
+      console.warn('HCASE: não foi possível reproduzir o som.', error);
     }
   }
 
-  function playClick() {
-    unlockAudio();
+  document.addEventListener('pointerdown', () => {
+    const ctx = getAudio();
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }, { once: true });
 
-    if (!audioContext || audioContext.state !== 'running') return;
-
-    const now = audioContext.currentTime;
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(750, now);
-    oscillator.frequency.exponentialRampToValueAtTime(460, now + 0.055);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start(now);
-    oscillator.stop(now + 0.085);
-  }
-
-  // Libera o áudio na primeira interação.
-  document.addEventListener('pointerdown', unlockAudio, {
-    once: true,
-    capture: true
-  });
-
-  // Som nos botões funcionais.
   document.addEventListener('click', event => {
-    const target = event.target.closest(
+    const button = event.target.closest(
       'button:not(:disabled), input[type="button"]:not(:disabled), input[type="submit"]:not(:disabled), a.button, a.btn, a[role="button"]'
     );
 
-    if (!target) return;
-
-    playClick();
+    if (button) playClick();
   });
 })();
 
