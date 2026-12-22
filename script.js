@@ -1,5 +1,4 @@
 
-
 const intro = document.getElementById('intro');
 const navbar = document.querySelector('.navbar');
 const isMainIntro = !!(intro && intro.classList.contains('intro-main'));
@@ -126,14 +125,10 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
  });
 }
 
-/* HCASE — Sistema de efeitos sonoros */
+
+/* HCASE — Sistema de cliques automáticos */
 (() => {
   let audioContext = null;
-  let soundEnabled = true;
-
-  try {
-    soundEnabled = localStorage.getItem('hcase-sound') !== 'off';
-  } catch (e) {}
 
   function unlockAudio() {
     if (!audioContext) {
@@ -141,107 +136,57 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
         window.AudioContext || window.webkitAudioContext;
 
       if (!AudioContextClass) return;
+
       audioContext = new AudioContextClass();
     }
 
     if (audioContext.state === 'suspended') {
-      audioContext.resume();
+      audioContext.resume().catch(() => {});
     }
   }
 
   function playClick() {
-    if (!soundEnabled) return;
-
     unlockAudio();
-    if (!audioContext) return;
 
-    const play = () => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
+    if (!audioContext || audioContext.state !== 'running') return;
 
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(720, audioContext.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(
-        430,
-        audioContext.currentTime + 0.055
-      );
+    const now = audioContext.currentTime;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
 
-      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(
-        0.045,
-        audioContext.currentTime + 0.008
-      );
-      gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        audioContext.currentTime + 0.075
-      );
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(750, now);
+    oscillator.frequency.exponentialRampToValueAtTime(460, now + 0.055);
 
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
 
-      oscillator.start();
-      oscillator.stop(audioContext.currentTime + 0.08);
-    };
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
 
-    if (audioContext.state === 'running') {
-      play();
-    } else {
-      audioContext.resume().then(play).catch(() => {});
-    }
+    oscillator.start(now);
+    oscillator.stop(now + 0.085);
   }
 
-  // Botão para controlar os efeitos sonoros
-  const soundButton = document.createElement('button');
-  soundButton.id = 'hcaseSoundToggle';
-  soundButton.type = 'button';
-
-  function updateSoundButton() {
-    soundButton.textContent = soundEnabled ? 'SOM ON' : 'SOM OFF';
-    soundButton.setAttribute(
-      'aria-label',
-      soundEnabled ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'
-    );
-    soundButton.setAttribute('aria-pressed', String(soundEnabled));
-  }
-
-  updateSoundButton();
-
-  soundButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-
-    soundEnabled = !soundEnabled;
-
-    try {
-      localStorage.setItem(
-        'hcase-sound',
-        soundEnabled ? 'on' : 'off'
-      );
-    } catch (e) {}
-
-    updateSoundButton();
-
-    if (soundEnabled) playClick();
-  });
-
-  document.body.appendChild(soundButton);
-
-  // Libera o áudio após a primeira interação do visitante
+  // Libera o áudio na primeira interação.
   document.addEventListener('pointerdown', unlockAudio, {
     once: true,
     capture: true
   });
 
-  // Efeito nos botões e controles clicáveis
-  document.addEventListener('click', (event) => {
+  // Som nos botões funcionais.
+  document.addEventListener('click', event => {
     const target = event.target.closest(
-      'button:not(#hcaseSoundToggle), input[type="button"], input[type="submit"], a.button, a.btn, a[role="button"]'
+      'button:not(:disabled), input[type="button"]:not(:disabled), input[type="submit"]:not(:disabled), a.button, a.btn, a[role="button"]'
     );
 
-    if (!target || target.disabled) return;
+    if (!target) return;
 
     playClick();
   });
 })();
+
 
 /* HCASE — Autenticação compartilhada em todas as páginas */
 (async function HCASEAuth() {
