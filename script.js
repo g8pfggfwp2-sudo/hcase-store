@@ -46,15 +46,10 @@ function setTheme(theme){
  if(meta)meta.setAttribute('content',light?'#f3f3f3':'#050505');
  try{localStorage.setItem('hcase-theme',theme)}catch(e){}
 }
-let theme='dark';
-try{
- if(localStorage.getItem('hcase-theme-default-v2')!=='1'){
-  localStorage.removeItem('hcase-theme');
-  localStorage.setItem('hcase-theme-default-v2','1');
- }
- const saved=localStorage.getItem('hcase-theme');
- if(saved==='light'||saved==='dark')theme=saved;
-}catch(e){}
+const theme = 'dark';
+try {
+  localStorage.setItem('hcase-theme', 'dark');
+} catch(e) {}
 setTheme(theme);
 themeToggle.addEventListener('click',()=>setTheme(root.classList.contains('light-mode')?'dark':'light'));
 
