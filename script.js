@@ -217,3 +217,63 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     playClick();
   });
 })();
+
+/* HCASE — Autenticação compartilhada em todas as páginas */
+(async function HCASEAuth() {
+  const link = document.getElementById('accountNavLink');
+  if (!link) return;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  try {
+    // Carrega a biblioteca do Supabase, se necessário.
+    if (!window.supabase) {
+      await loadScript(
+        'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+      );
+    }
+
+    // Carrega a configuração da HCASE, se necessário.
+    if (!window.HCASE_SUPABASE_CONFIG) {
+      await loadScript('supabase-config.js');
+    }
+
+    const config = window.HCASE_SUPABASE_CONFIG;
+
+    if (!config?.url || !config?.anonKey) {
+      throw new Error('Configuração do Supabase não encontrada.');
+    }
+
+    // Reutiliza o cliente se já existir.
+    const client = window.HCASE_AUTH_CLIENT ||
+      window.supabase.createClient(config.url, config.anonKey);
+
+    window.HCASE_AUTH_CLIENT = client;
+
+    function updateMenu(session) {
+      link.textContent = session ? 'MINHA CONTA' : 'ENTRAR';
+      link.href = session ? 'conta.html' : 'auth.html';
+    }
+
+    const { data, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    updateMenu(data.session);
+
+    client.auth.onAuthStateChange((event, session) => {
+      updateMenu(session);
+    });
+
+  } catch (error) {
+    console.error('[HCASE Auth]', error);
+  }
+})();
