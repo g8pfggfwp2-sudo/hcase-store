@@ -546,3 +546,8 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
     margin-top: 32px;
   }
 }
+
+/* HCASE — Remover painéis verticais da intro */
+.intro-main .intro-panels {
+  display: none !important;
+}
