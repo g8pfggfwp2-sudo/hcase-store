@@ -922,3 +922,21 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
 .intro-main .intro-main-logo span {
   letter-spacing: .22em !important;
 }
+/* HCASE — Corrigir distância entre H e CASE */
+.intro-main .intro-main-logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  letter-spacing: .08em !important;
+  word-spacing: 0 !important;
+}
+
+.intro-main .intro-main-logo b,
+.intro-main .intro-main-logo span {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  letter-spacing: inherit !important;
+  transform: none !important;
+}
