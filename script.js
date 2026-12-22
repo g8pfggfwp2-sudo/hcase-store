@@ -148,22 +148,24 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       }
 
       const now = ctx.currentTime;
-      const oscillator = ctx.createOscillator();
-      const gain = ctx.createGain();
 
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(850, now);
-      oscillator.frequency.exponentialRampToValueAtTime(500, now + 0.06);
+const oscillator = ctx.createOscillator();
+const gain = ctx.createGain();
 
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+oscillator.type = 'sine';
 
-      oscillator.connect(gain);
-      gain.connect(ctx.destination);
+oscillator.frequency.setValueAtTime(1100, now);
+oscillator.frequency.exponentialRampToValueAtTime(720, now + 0.035);
 
-      oscillator.start(now);
-      oscillator.stop(now + 0.11);
+gain.gain.setValueAtTime(0.0001, now);
+gain.gain.exponentialRampToValueAtTime(0.055, now + 0.004);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+oscillator.connect(gain);
+gain.connect(ctx.destination);
+
+oscillator.start(now);
+oscillator.stop(now + 0.05);
     } catch (error) {
       console.warn('HCASE: não foi possível reproduzir o som.', error);
     }
