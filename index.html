@@ -1,93 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-<title>Início | HCASE</title>
-<meta name="description" content="HCASE. Tecnologia, acessórios, anime e games.">
-<script>try{if(localStorage.getItem('hcase-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>Início | HCASE</title>
+  <meta name="description" content="HCASE. Tecnologia, acessórios, anime e games.">
+
+  <script>
+    try {
+      if (localStorage.getItem('hcase-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="loading home-page">
 
-<div class="intro intro-main" id="intro" aria-label="HCASE se formando">
-  <div class="intro-cube-word" id="introCubeWord" aria-label="HCASE"></div>
-</div>
+  <!-- HCASE — INTRO CINEMATOGRÁFICA -->
+  <div class="intro intro-main" id="intro" aria-label="Apresentação HCASE">
 
+    <div class="intro-grid"></div>
+    <div class="intro-orbit orbit-one"></div>
+    <div class="intro-orbit orbit-two"></div>
 
-<nav class="navbar">
- <a href="index.html" class="logo">H<span>CASE</span></a>
- <div class="nav-links" id="navLinks">
-  <a href="index.html" data-page="inicio">Início</a>
-  <a href="produtos.html" data-page="produtos">Produtos</a>
-  <a href="anime.html" data-page="anime">Action Figures</a>
-  <a href="funko-pops.html" data-page="funko">Funko Pops</a>
-  <a href="games.html" data-page="games">Games</a>
-  <a href="cubos-magicos.html" data-page="cubos">Cubos Mágicos</a>
-  <a href="sobre.html" data-page="sobre">Sobre</a>
- </div>
- <div class="nav-actions">
-  <a class="account-link" id="accountNavLink" href="auth.html">ENTRAR</a><button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☀</button>
-  <a class="nav-cta" href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl" target="_blank" rel="noopener">Fale conosco <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
- </div>
-</nav>
+    <div class="intro-beam"></div>
 
+    <div class="intro-panels" aria-hidden="true">
+      <i></i><i></i><i></i>
+      <i></i><i></i><i></i>
+    </div>
 
-<header class="hero"><div class="hero-content reveal"><div class="eyebrow">TECNOLOGIA • ESTILO • PERSONALIDADE</div><h1>H<span>CASE.</span></h1><p>Detalhes que fazem a diferença.<br>Descubra uma nova experiência.</p><a href="produtos.html" class="button">Explorar coleção <span><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div></header>
-<div class="trust-strip"><div class="container trust-items"><span>TECNOLOGIA</span><span>ACESSÓRIOS</span><span>ACTION FIGURES</span><span>FUNKO POPS</span><span>GAMES</span></div></div>
-<section class="section"><div class="container"><div class="heading reveal"><div class="eyebrow">EXPLORE A HCASE</div><h2>Um universo de possibilidades.</h2><p>Encontre tecnologia, acessórios e produtos que combinam com seu estilo.</p></div>
-<div class="grid">
- <a class="card glass reveal" href="produtos.html"><div class="card-image"><img src="https://i.ibb.co/fVmxTMnn/IMG-0271.png" alt="Acessórios para celular"></div><div class="card-info"><small>TECNOLOGIA</small><h3>Produtos</h3><p>Essenciais para acompanhar sua rotina.</p><span class="card-link">Explorar <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a>
- <a class="card glass reveal anime-card" href="anime.html"><div class="card-image"><img src="https://i.ibb.co/bMM986Hk/IMG-0318.png" alt="Homem-Aranha — Action Figure" loading="lazy"></div><div class="card-info"><small>COLECIONÁVEIS</small><h3>Action Figures e Animes</h3><p>Seu personagem. Sua coleção.</p><span class="card-link">Conhecer <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a>
- <a class="card glass reveal funko-card" href="funko-pops.html"><div class="card-image"><img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw9445f09b/images/funko/64122-1.png?sh=800&sw=800" alt="Coleção Funko Pop Star Wars" loading="lazy"></div><div class="card-info"><small>COLECIONÁVEIS</small><h3>Funko Pops</h3><p>Personagens que merecem um lugar na sua coleção.</p><span class="card-link">Conhecer <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a>
- <a class="card glass reveal games-card" href="games.html"><div class="card-image"><img src="https://shared.fastly.steamstatic.com/community_assets/images/steamworks_docs/brazilian/ds4_controller.png" alt="Controle DualShock 4 de PlayStation" loading="lazy"></div><div class="card-info"><small>UNIVERSO GAMER</small><h3>Games</h3><p>Entre no jogo e descubra novidades.</p><span class="card-link">Explorar <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a>
- <a class="card glass reveal" href="sobre.html"><div class="card-image brand-card-image"><div class="brand-letter-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxqkoCyZXnXyj-gpZVq_oVXauolRYqCrI1OawtLhQwuw&s" alt="Símbolo H da HCASE"></div></div><div class="card-info"><small>NOSSA MARCA</small><h3>HCASE</h3><p>Conheça nossa proposta e nossa história.</p><span class="card-link">Saiba mais <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a>
-</div></div></section>
-<section class="contact"><div class="container"><div class="contact-card glass reveal"><div class="eyebrow">FALE COM A HCASE</div><h2>Vamos encontrar o que você procura.</h2><p>Entre em contato pelo Instagram para conhecer os produtos e consultar a disponibilidade.</p><a class="button solid" href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl" target="_blank" rel="noopener">Visitar Instagram <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></section>
+    <div class="intro-main-content">
 
-<footer><div class="container">
- <div class="footer-main"><div class="footer-brand"><a href="index.html" class="logo">H<span>CASE</span></a><p>Tecnologia, estilo e personalidade.</p></div>
- <div class="footer-links"><a href="index.html">Início</a><a href="produtos.html">Produtos</a><a href="anime.html">Action Figures</a><a href="funko-pops.html">Funko Pops</a><a href="games.html">Games</a><a href="cubos-magicos.html">Cubos Mágicos</a><a href="sobre.html">Sobre</a><a href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl" target="_blank" rel="noopener">Instagram <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div><div class="footer-location"><div class="eyebrow">NOSSA LOCALIZAÇÃO</div><h3>Shopping D</h3><p>Av. Cruzeiro do Sul, 1100 — Canindé<br>São Paulo — SP, 03033-020</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+D+Av.+Cruzeiro+do+Sul+1100+Caninde+Sao+Paulo+SP" target="_blank" rel="noopener">Ver localização <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
- <div class="footer-bottom"><span>© 2026 HCASE — ALL RIGHTS RESERVED</span><span>Feito com atenção aos detalhes.</span></div>
-</div></footer>
+      <div class="intro-overline">
+        <span></span>
+        DESIGN • TECHNOLOGY • EXPERIENCE
+        <span></span>
+      </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="script.js"></script>
+      <div class="intro-logo intro-main-logo">
+        <b>H</b><span>CASE</span>
+      </div>
 
-<script>
-(() => {
-  const link = document.getElementById('accountNavLink');
-  const cfg = window.HCASE_SUPABASE_CONFIG || {};
+      <div class="intro-main-rule">
+        <i></i>
+      </div>
 
-  if (!link || !window.supabase || !cfg.url || !cfg.anonKey) return;
+      <div class="intro-main-tagline">
+        O SEU LUGAR<span>.</span>
+      </div>
 
-  const client = window.supabase.createClient(cfg.url, cfg.anonKey);
+      <div class="intro-build">
 
-  function updateAccount(session) {
-    if (session) {
-      link.textContent = 'MINHA CONTA';
-      link.href = 'conta.html';
-    } else {
-      link.textContent = 'ENTRAR';
-      link.href = 'auth.html';
-    }
-  }
+        <div class="intro-build-top">
+          <span>HCASE / DIGITAL EXPERIENCE</span>
+          <strong>2026</strong>
+        </div>
 
-  client.auth.getSession().then(({ data, error }) => {
-    if (!error) updateAccount(data.session);
-  });
+        <div class="intro-build-track">
+          <i></i>
+        </div>
 
-  client.auth.onAuthStateChange((event, session) => {
-    updateAccount(session);
-  });
-})();
+        <div class="intro-build-bottom">
+          <span>CONSTRUINDO EXPERIÊNCIA</span>
+          <strong class="intro-percent">00%</strong>
+        </div>
 
-document.querySelectorAll('.nav-links a').forEach(a => {
-  if (a.dataset.page === 'inicio') a.classList.add('active');
-});
-</script>
+      </div>
+    </div>
+
+    <div class="intro-corner intro-corner-left">
+      HCASE®<br>STUDIO
+    </div>
+
+    <div class="intro-corner intro-corner-right">
+      EST. 2026<br>SAO PAULO, BR
+    </div>
+
+    <div class="intro-main-footer">
+      <span>TECNOLOGIA</span>
+      <span>ESTILO</span>
+      <span>PERSONALIDADE</span>
+    </div>
+
+  </div>
+
+  <!-- NAVEGAÇÃO -->
+  <nav class="navbar">
+
+    <a href="index.html" class="logo">H<span>CASE</span></a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" data-page="inicio">Início</a>
+      <a href="produtos.html" data-page="produtos">Produtos</a>
+      <a href="anime.html" data-page="anime">Action Figures</a>
+      <a href="funko-pops.html" data-page="funko">Funko Pops</a>
+      <a href="games.html" data-page="games">Games</a>
+      <a href="cubos-magicos.html" data-page="cubos">Cubos Mágicos</a>
+      <a href="sobre.html" data-page="sobre">Sobre</a>
+    </div>
+
+    <div class="nav-actions">
+
+      <a class="account-link" id="accountNavLink" href="auth.html">
+        ENTRAR
+      </a>
+
+      <button class="theme-toggle" id="themeToggle"
+        aria-label="Alternar tema">☀</button>
+
+      <a class="nav-cta"
+        href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl"
+        target="_blank" rel="noopener">
+        Fale conosco
+        <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17 17 7M7 7h10v10"/>
+        </svg>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    </div>
+  </nav>
+
+  <!-- DESTAQUE PRINCIPAL -->
+  <header class="hero">
+
+    <div class="hero-content reveal">
+
+      <div class="eyebrow">
+        TECNOLOGIA • ESTILO • PERSONALIDADE
+      </div>
+
+      <h1>H<span>CASE.</span></h1>
+
+      <p>
+        Detalhes que fazem a diferença.<br>
+        Descubra uma nova experiência.
+      </p>
+
+      <a href="produtos.html" class="button">
+        Explorar coleção
+        <span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14m-7-7 7 7-7 7"/>
+          </svg>
+        </span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- CATEGORIAS -->
+  <div class="trust-strip">
+    <div class="container trust-items">
+      <span>TECNOLOGIA</span>
+      <span>ACESSÓRIOS</span>
+      <span>ACTION FIGURES</span>
+      <span>FUNKO POPS</span>
+      <span>GAMES</span>
+    </div>
+  </div>
+
+  <!-- EXPLORAR -->
+  <section class="section">
+
+    <div class="container">
+
+      <div class="heading reveal">
+        <div class="eyebrow">EXPLORE A HCASE</div>
+        <h2>Um universo de possibilidades.</h2>
+        <p>
+          Encontre tecnologia, acessórios e produtos
+          que combinam com seu estilo.
+        </p>
+      </div>
+
+      <div class="grid">
+
+        <a class="card glass reveal" href="produtos.html">
+          <div class="card-image">
+            <img src="https://i.ibb.co/fVmxTMnn/IMG-0271.png"
+              alt="Acessórios para celular">
+          </div>
+          <div class="card-info">
+            <small>TECNOLOGIA</small>
+            <h3>Produtos</h3>
+            <p>Essenciais para acompanhar sua rotina.</p>
+            <span class="card-link">Explorar</span>
+          </div>
+        </a>
+
+        <a class="card glass reveal anime-card" href="anime.html">
+          <div class="card-image">
+            <img src="https://i.ibb.co/bMM986Hk/IMG-0318.png"
+              alt="Homem-Aranha — Action Figure" loading="lazy">
+          </div>
+          <div class="card-info">
+            <small>COLECIONÁVEIS</small>
+            <h3>Action Figures e Animes</h3>
+            <p>Seu personagem. Sua coleção.</p>
+            <span class="card-link">Conhecer</span>
+          </div>
+        </a>
+
+        <a class="card glass reveal funko-card" href="funko-pops.html">
+          <div class="card-image">
+            <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw9445f09b/images/funko/64122-1.png?sh=800&sw=800"
+              alt="Coleção Funko Pop Star Wars" loading="lazy">
+          </div>
+          <div class="card-info">
+            <small>COLECIONÁVEIS</small>
+            <h3>Funko Pops</h3>
+            <p>Personagens que merecem um lugar na sua coleção.</p>
+            <span class="card-link">Conhecer</span>
+          </div>
+        </a>
+
+        <a class="card glass reveal games-card" href="games.html">
+          <div class="card-image">
+            <img src="https://shared.fastly.steamstatic.com/community_assets/images/steamworks_docs/brazilian/ds4_controller.png"
+              alt="Controle DualShock 4 de PlayStation" loading="lazy">
+          </div>
+          <div class="card-info">
+            <small>UNIVERSO GAMER</small>
+            <h3>Games</h3>
+            <p>Entre no jogo e descubra novidades.</p>
+            <span class="card-link">Explorar</span>
+          </div>
+        </a>
+
+        <a class="card glass reveal" href="sobre.html">
+          <div class="card-image brand-card-image">
+            <div class="brand-letter-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxqkoCyZXnXyj-gpZVq_oVXauolRYqCrI1OawtLhQwuw&s"
+                alt="Símbolo H da HCASE">
+            </div>
+          </div>
+          <div class="card-info">
+            <small>NOSSA MARCA</small>
+            <h3>HCASE</h3>
+            <p>Conheça nossa proposta e nossa história.</p>
+            <span class="card-link">Saiba mais</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact">
+
+    <div class="container">
+
+      <div class="contact-card glass reveal">
+
+        <div class="eyebrow">FALE COM A HCASE</div>
+
+        <h2>Vamos encontrar o que você procura.</h2>
+
+        <p>
+          Entre em contato pelo Instagram para conhecer
+          os produtos e consultar a disponibilidade.
+        </p>
+
+        <a class="button solid"
+          href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl"
+          target="_blank" rel="noopener">
+          Visitar Instagram
+          <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">H<span>CASE</span></a>
+          <p>Tecnologia, estilo e personalidade.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">Início</a>
+          <a href="produtos.html">Produtos</a>
+          <a href="anime.html">Action Figures</a>
+          <a href="funko-pops.html">Funko Pops</a>
+          <a href="games.html">Games</a>
+          <a href="cubos-magicos.html">Cubos Mágicos</a>
+          <a href="sobre.html">Sobre</a>
+
+          <a href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl"
+            target="_blank" rel="noopener">
+            Instagram
+          </a>
+        </div>
+
+        <div class="footer-location">
+          <div class="eyebrow">NOSSA LOCALIZAÇÃO</div>
+          <h3>Shopping D</h3>
+
+          <p>
+            Av. Cruzeiro do Sul, 1100 — Canindé<br>
+            São Paulo — SP, 03033-020
+          </p>
+
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+D+Av.+Cruzeiro+do+Sul+1100+Caninde+Sao+Paulo+SP"
+            target="_blank" rel="noopener">
+            Ver localização
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HCASE — ALL RIGHTS RESERVED</span>
+        <span>Feito com atenção aos detalhes.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- CONEXÃO E FUNCIONALIDADES -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      if (link.dataset.page === 'inicio') {
+        link.classList.add('active');
+      }
+    });
+  </script>
+
 </body>
 </html>
