@@ -551,3 +551,47 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
 .intro-main .intro-panels {
   display: none !important;
 }
+
+/* HCASE — APPLE BLUE BUTTONS */
+
+:root {
+  --hcase-blue: #007AFF;
+  --hcase-blue-hover: #0A84FF;
+}
+
+/* Botões principais */
+.button,
+.button.solid,
+.nav-cta {
+  color: #fff !important;
+  background: linear-gradient(180deg, #1687FF, #0066DB) !important;
+  border: 1px solid rgba(110, 180, 255, .55) !important;
+  box-shadow:
+    0 5px 18px rgba(0, 122, 255, .22),
+    inset 0 1px 0 rgba(255,255,255,.25) !important;
+  transition: background .25s, transform .25s, box-shadow .25s !important;
+}
+
+/* Efeito ao passar o mouse */
+.button:hover,
+.nav-cta:hover {
+  color: #fff !important;
+  background: linear-gradient(180deg, #369BFF, #0878F9) !important;
+  box-shadow:
+    0 8px 28px rgba(0, 122, 255, .38),
+    inset 0 1px 0 rgba(255,255,255,.35) !important;
+  transform: translateY(-3px);
+}
+
+/* Clique */
+.button:active,
+.nav-cta:active {
+  transform: scale(.97);
+}
+
+/* Acessibilidade */
+.button:focus-visible,
+.nav-cta:focus-visible {
+  outline: 2px solid #64B5FF;
+  outline-offset: 4px;
+}
