@@ -1,29 +1,54 @@
 
-const intro=document.getElementById('intro');
-const navbar=document.querySelector('.navbar');
-const isMainIntro=!!(intro && intro.classList.contains('intro-main'));
-let introFinished=false;
-function finishIntro(){
- if(introFinished || !document.body.classList.contains('loading'))return;
- introFinished=true;
- if(intro)intro.classList.add('hide');
- document.body.classList.remove('loading');
- setTimeout(()=>navbar && navbar.classList.add('is-assembled'),isMainIntro?450:350);
+
+const intro = document.getElementById('intro');
+const navbar = document.querySelector('.navbar');
+const isMainIntro = !!(intro && intro.classList.contains('intro-main'));
+let introFinished = false;
+
+function finishIntro() {
+  if (introFinished || !document.body.classList.contains('loading')) return;
+
+  introFinished = true;
+
+  if (intro) intro.classList.add('hide');
+  document.body.classList.remove('loading');
+
+  setTimeout(() => {
+    if (navbar) navbar.classList.add('is-assembled');
+  }, isMainIntro ? 350 : 300);
 }
-window.addEventListener('load',()=>setTimeout(finishIntro,isMainIntro?5900:1550),{once:true});
-setTimeout(finishIntro,isMainIntro?8500:4000);
-if(isMainIntro){
- const percent=document.querySelector('.intro-percent');
- const started=performance.now();
- const duration=5600;
- function updateIntroProgress(now){
-  if(introFinished)return;
-  const progress=Math.min(100,Math.round(((now-started)/duration)*100));
-  if(percent)percent.textContent=String(progress).padStart(2,'0')+'%';
-  if(progress<100)requestAnimationFrame(updateIntroProgress);
- }
- requestAnimationFrame(updateIntroProgress);
+
+window.addEventListener('load', () => {
+  setTimeout(finishIntro, isMainIntro ? 3300 : 1200);
+}, { once: true });
+
+setTimeout(finishIntro, isMainIntro ? 4500 : 4000);
+
+if (isMainIntro) {
+  const percent = document.querySelector('.intro-percent');
+  const started = performance.now();
+  const duration = 3000;
+
+  function updateIntroProgress(now) {
+    if (introFinished) return;
+
+    const progress = Math.min(
+      100,
+      Math.round(((now - started) / duration) * 100)
+    );
+
+    if (percent) {
+      percent.textContent = String(progress).padStart(2, '0') + '%';
+    }
+
+    if (progress < 100) {
+      requestAnimationFrame(updateIntroProgress);
+    }
+  }
+
+  requestAnimationFrame(updateIntroProgress);
 }
+
 
 const menuToggle=document.getElementById('menuToggle');
 const navLinks=document.getElementById('navLinks');
