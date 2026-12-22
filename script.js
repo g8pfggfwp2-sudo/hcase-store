@@ -1,10 +1,104 @@
 
-
+/* HCASE — INTRO DE CUBOS */
 const intro = document.getElementById('intro');
 const navbar = document.querySelector('.navbar');
 const isMainIntro = !!(intro && intro.classList.contains('intro-main'));
-
 let introFinished = false;
+const introStartedAt = performance.now();
+
+if (isMainIntro) {
+  const word = document.getElementById('introCubeWord');
+
+  const letters = {
+    H: [
+      '10001',
+      '10001',
+      '10001',
+      '11111',
+      '10001',
+      '10001',
+      '10001'
+    ],
+    C: [
+      '01111',
+      '10000',
+      '10000',
+      '10000',
+      '10000',
+      '10000',
+      '01111'
+    ],
+    A: [
+      '01110',
+      '10001',
+      '10001',
+      '11111',
+      '10001',
+      '10001',
+      '10001'
+    ],
+    S: [
+      '01111',
+      '10000',
+      '10000',
+      '01110',
+      '00001',
+      '00001',
+      '11110'
+    ],
+    E: [
+      '11111',
+      '10000',
+      '10000',
+      '11110',
+      '10000',
+      '10000',
+      '11111'
+    ]
+  };
+
+  let cubeIndex = 0;
+  const cubes = [];
+
+  if (word) {
+    word.innerHTML = '';
+
+    [...'HCASE'].forEach((letter, letterIndex) => {
+      letters[letter].forEach((line, row) => {
+        [...line].forEach((pixel, col) => {
+          if (pixel !== '1') return;
+
+          const cube = document.createElement('i');
+          cube.className = 'hcase-cube';
+
+          cube.style.gridColumn = letterIndex * 6 + col + 1;
+          cube.style.gridRow = row + 1;
+
+          const angle = cubeIndex * 2.4;
+          const distance = 75 + (cubeIndex % 5) * 24;
+
+          cube.style.setProperty(
+            '--start-x',
+            `${Math.cos(angle) * distance}px`
+          );
+
+          cube.style.setProperty(
+            '--start-y',
+            `${Math.sin(angle) * distance}px`
+          );
+
+          const delay = ((cubeIndex * 37) % 175) / 175 * 4.8;
+
+          cube.style.setProperty('--delay', `${delay}s`);
+
+          word.appendChild(cube);
+          cubes.push(cube);
+          cubeIndex++;
+        });
+      });
+    });
+  }
+}
 
 function finishIntro() {
   if (introFinished || !document.body.classList.contains('loading')) return;
@@ -16,40 +110,19 @@ function finishIntro() {
 
   setTimeout(() => {
     if (navbar) navbar.classList.add('is-assembled');
-  }, isMainIntro ? 450 : 350);
+  }, isMainIntro ? 350 : 300);
 }
 
 window.addEventListener('load', () => {
-  setTimeout(finishIntro, isMainIntro ? 7200 : 1550);
+  const elapsed = performance.now() - introStartedAt;
+  const remaining = isMainIntro
+    ? Math.max(0, 7000 - elapsed)
+    : 1200;
+
+  setTimeout(finishIntro, remaining);
 }, { once: true });
 
 setTimeout(finishIntro, isMainIntro ? 9000 : 4000);
-
-if (isMainIntro) {
-  const percent = document.querySelector('.intro-percent');
-  const started = performance.now();
-  const duration = 6800;
-
-  function updateIntroProgress(now) {
-    if (introFinished) return;
-
-    const progress = Math.min(
-      100,
-      Math.round(((now - started) / duration) * 100)
-    );
-
-    if (percent) {
-      percent.textContent = String(progress).padStart(2, '0') + '%';
-    }
-
-    if (progress < 100) {
-      requestAnimationFrame(updateIntroProgress);
-    }
-  }
-
-  requestAnimationFrame(updateIntroProgress);
-}
-
 
 
 const menuToggle=document.getElementById('menuToggle');
