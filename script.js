@@ -178,8 +178,8 @@ oscillator.stop(now + 0.05);
 console.log('HCASE: sistema de som carregado');
   document.addEventListener('click', event => {
     const button = event.target.closest(
-      'button:not(:disabled), input[type="button"]:not(:disabled), input[type="submit"]:not(:disabled), a.button, a.btn, a[role="button"]'
-    );
+  'button:not(:disabled), input[type="button"]:not(:disabled), input[type="submit"]:not(:disabled), a, [role="button"], [onclick], .card, .collection-card'
+);
 
     if (button) playClick();
     console.log('HCASE: botão clicado', button);
