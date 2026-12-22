@@ -1,21 +1,171 @@
+
 (() => {
- const cfg=window.HCASE_SUPABASE_CONFIG||{};
- const message=document.getElementById('authMessage');
- const setMessage=(txt,type='')=>{message.textContent=txt;message.className='auth-message '+type};
- const $=id=>document.getElementById(id);
- const hasConfig=typeof cfg.url==='string'&&/^https:\/\//.test(cfg.url)&&!cfg.url.includes('COLE_A_')&&typeof cfg.anonKey==='string'&&cfg.anonKey.length>20&&!cfg.anonKey.includes('COLE_A_');
- const loginTab=$('loginTab'),signupTab=$('signupTab'),loginForm=$('loginForm'),signupForm=$('signupForm');
- function showMode(mode){const signup=mode==='signup';loginForm.hidden=signup;signupForm.hidden=!signup;loginTab.classList.toggle('active',!signup);signupTab.classList.toggle('active',signup);$('authTitle').textContent=signup?'Crie sua conta.':'Bem-vindo de volta.';$('authSubtitle').textContent=signup?'Faça parte da experiência HCASE.':'Entre para acessar sua experiência HCASE.';setMessage('');}
- loginTab.addEventListener('click',()=>showMode('login'));signupTab.addEventListener('click',()=>showMode('signup'));
- const theme=$('accountThemeToggle');function setTheme(){const light=document.documentElement.classList.toggle('light-mode');try{localStorage.setItem('hcase-theme',light?'light':'dark')}catch(e){}theme.textContent=light?'☾':'☀';}theme.addEventListener('click',setTheme);theme.textContent=document.documentElement.classList.contains('light-mode')?'☾':'☀';
- if(!window.supabase){setMessage('Não foi possível carregar a biblioteca de autenticação. Verifique sua conexão com a internet e recarregue a página.','error');return;}
- if(!hasConfig){setMessage('Falta conectar o Supabase: ainda não foram preenchidos o endereço do projeto e a chave publicável em supabase-config.js. Este aviso não é um erro do Supabase; a conexão ainda não foi configurada.','warning');['loginSubmit','signupSubmit','googleLogin','appleLogin','forgotPassword'].forEach(id=>$(id).addEventListener('click',e=>{e.preventDefault();setMessage('Primeiro conecte o projeto Supabase. Veja o passo a passo em LEIA-ME-AUTENTICACAO.txt.','warning')}));return;}
- let client;
- try{client=window.supabase.createClient(cfg.url,cfg.anonKey)}catch(err){setMessage('As configurações do Supabase parecem inválidas. Confira o endereço e a chave publicável em supabase-config.js.','error');return;}
- client.auth.getSession().then(({data})=>{if(data.session)location.replace('conta.html')});
- $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginSubmit');btn.disabled=true;setMessage('Verificando seus dados...');try{const {error}=await client.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;location.href='conta.html';}catch(err){setMessage(err.message||'Não foi possível entrar. Confira os dados.','error')}finally{btn.disabled=false}});
- $('signupForm').addEventListener('submit',async e=>{e.preventDefault();const pass=$('signupPassword').value;if(pass!==$('signupConfirm').value){setMessage('As senhas não coincidem.','error');return;}const btn=$('signupSubmit');btn.disabled=true;setMessage('Criando sua conta...');try{const {data,error}=await client.auth.signUp({email:$('signupEmail').value.trim(),password:pass,options:{emailRedirectTo:new URL('conta.html',location.href).href,data:{full_name:$('signupName').value.trim(),phone:$('signupPhone').value.trim()}}});if(error)throw error;if(data.session){location.href='conta.html';return;}showMode('login');setMessage('Conta criada! Confira seu e-mail e confirme o endereço antes de entrar. Depois, volte e faça login.','success');}catch(err){setMessage(err.message||'Não foi possível criar a conta.','error')}finally{btn.disabled=false}});
- async function oauth(provider){setMessage('Abrindo autenticação '+(provider==='google'?'Google':'Apple')+'...');const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:new URL('conta.html',location.href).href}});if(error)setMessage(error.message,'error')}
- $('googleLogin').addEventListener('click',()=>oauth('google'));$('appleLogin').addEventListener('click',()=>oauth('apple'));
- $('forgotPassword').addEventListener('click',async()=>{const email=$('loginEmail').value.trim();if(!email){setMessage('Digite seu e-mail no campo acima para receber o link de recuperação.','warning');return;}setMessage('Enviando link de recuperação...');const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:new URL('auth.html',location.href).href});setMessage(error?error.message:'Se o endereço estiver cadastrado, você receberá um e-mail com as instruções.','success')});
+  const cfg = window.HCASE_SUPABASE_CONFIG || {};
+  const ready = window.supabase && cfg.url && cfg.anonKey;
+
+  const $ = id => document.getElementById(id);
+  const message = $('authMessage');
+
+  function say(text, type = '') {
+    if (!message) return;
+    message.textContent = text;
+    message.className = 'auth-message ' + type;
+  }
+
+  if (!ready) {
+    say('Não foi possível conectar ao Supabase. Confira a configuração.', 'error');
+    return;
+  }
+
+  const client = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+  // Alternar entre login e cadastro
+  function showTab(tab) {
+    const login = tab === 'login';
+
+    $('loginForm').style.display = login ? '' : 'none';
+    $('signupForm').style.display = login ? 'none' : '';
+
+    $('loginTab').classList.toggle('active', login);
+    $('signupTab').classList.toggle('active', !login);
+
+    $('authTitle').textContent = login ? 'Bem-vindo de volta' : 'Criar conta';
+    $('authSubtitle').textContent = login
+      ? 'Entre na sua conta HCASE.'
+      : 'Crie sua conta para continuar.';
+
+    say('');
+  }
+
+  $('loginTab').addEventListener('click', () => showTab('login'));
+  $('signupTab').addEventListener('click', () => showTab('signup'));
+
+  // Login com e-mail e senha
+  $('loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const email = $('loginEmail').value.trim();
+    const password = $('loginPassword').value;
+
+    const button = $('loginSubmit');
+    button.disabled = true;
+    say('Entrando...');
+
+    const { error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    button.disabled = false;
+
+    if (error) {
+      say('Não foi possível entrar: ' + error.message, 'error');
+      return;
+    }
+
+    say('Login realizado! Abrindo sua conta...', 'success');
+    location.replace('conta.html');
+  });
+
+  // Criar conta
+  $('signupForm').addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const name = $('signupName').value.trim();
+    const email = $('signupEmail').value.trim();
+    const phone = $('signupPhone').value.trim();
+    const password = $('signupPassword').value;
+    const confirm = $('signupConfirm').value;
+
+    if (password !== confirm) {
+      say('As senhas não são iguais.', 'error');
+      return;
+    }
+
+    if (password.length < 6) {
+      say('A senha precisa ter pelo menos 6 caracteres.', 'error');
+      return;
+    }
+
+    const button = $('signupSubmit');
+    button.disabled = true;
+    say('Criando sua conta...');
+
+    const { data, error } = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          phone: phone
+        },
+        emailRedirectTo: location.origin + '/conta.html'
+      }
+    });
+
+    button.disabled = false;
+
+    if (error) {
+      say('Não foi possível criar a conta: ' + error.message, 'error');
+      return;
+    }
+
+    if (data.session) {
+      location.replace('conta.html');
+      return;
+    }
+
+    say('Conta criada! Confira seu e-mail para confirmar o cadastro.', 'success');
+  });
+
+  // Recuperar senha
+  $('forgotPassword').addEventListener('click', async event => {
+    event.preventDefault();
+
+    const email = $('loginEmail').value.trim();
+
+    if (!email) {
+      say('Digite seu e-mail primeiro.', 'error');
+      return;
+    }
+
+    say('Enviando instruções...');
+
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: location.origin + '/auth.html'
+    });
+
+    if (error) {
+      say('Erro: ' + error.message, 'error');
+      return;
+    }
+
+    say('Se o e-mail estiver cadastrado, você receberá as instruções.', 'success');
+  });
+
+  // Login com Google ou Apple
+  async function socialLogin(provider) {
+    say('Conectando com ' + provider + '...');
+
+    const { error } = await client.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: location.origin + '/conta.html'
+      }
+    });
+
+    if (error) {
+      say('Erro ao conectar: ' + error.message, 'error');
+    }
+  }
+
+  $('googleLogin').addEventListener('click', () => socialLogin('google'));
+  $('appleLogin').addEventListener('click', () => socialLogin('apple'));
+
+  // Se já estiver conectado, abrir a conta
+  client.auth.getSession().then(({ data, error }) => {
+    if (!error && data.session) {
+      location.replace('conta.html');
+    }
+  });
 })();
