@@ -173,13 +173,14 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     const ctx = getAudio();
     if (ctx && ctx.state === 'suspended') ctx.resume();
   }, { once: true });
-
+console.log('HCASE: sistema de som carregado');
   document.addEventListener('click', event => {
     const button = event.target.closest(
       'button:not(:disabled), input[type="button"]:not(:disabled), input[type="submit"]:not(:disabled), a.button, a.btn, a[role="button"]'
     );
 
     if (button) playClick();
+    console.log('HCASE: botão clicado', button);
   });
 })();
 
