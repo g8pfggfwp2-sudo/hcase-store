@@ -912,3 +912,13 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
   visibility: hidden !important;
   transition: opacity .5s ease, visibility .5s ease !important;
 }
+/* HCASE — Espaçamento do título */
+.intro-main .intro-main-logo {
+  letter-spacing: .22em !important;
+  word-spacing: .15em !important;
+}
+
+.intro-main .intro-main-logo b,
+.intro-main .intro-main-logo span {
+  letter-spacing: .22em !important;
+}
