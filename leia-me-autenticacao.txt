@@ -1,0 +1,94 @@
+HCASE — SISTEMA DE CONTAS (SUPABASE)
+====================================
+
+O que foi adicionado
+- auth.html: login, cadastro e recuperação de senha.
+- conta.html: área protegida do cliente.
+- auth.js / account.js: integração com Supabase Auth e perfil.
+- account.css: interface ICE SILVER responsiva.
+- supabase-config.js: local para URL e chave publicável do Supabase.
+- supabase-setup.sql: tabela de perfil, bucket de fotos e políticas RLS.
+
+IMPORTANTE: a interface e a integração estão implementadas, mas o login REAL só ficará ativo depois de conectar o projeto Supabase. Não existe conta de backend criada automaticamente por este ZIP.
+
+PASSO 1 — Criar o projeto
+1. Entre em https://supabase.com/ e crie um projeto.
+2. No painel, abra Project Settings > API.
+3. Copie a Project URL e a chave publicável (anon/public ou publishable key).
+4. Abra supabase-config.js e substitua os dois textos COLE_A_... pelos valores reais.
+   Use SOMENTE a chave publicável. Nunca use service_role, senha do banco ou segredo OAuth no site.
+
+PASSO 2 — Criar a tabela e as regras
+1. No Supabase, abra SQL Editor.
+2. Cole o conteúdo de supabase-setup.sql e execute.
+3. Isso cria profiles, ativa Row Level Security e configura o bucket avatars com regras para cada usuário.
+
+PASSO 3 — Ativar confirmação de e-mail
+1. No painel, abra Authentication > URL Configuration.
+2. Defina Site URL com o endereço publicado da HCASE.
+3. Adicione auth.html e conta.html como URLs de redirecionamento permitidas, conforme o domínio usado.
+4. Em Authentication > Providers / Sign In, mantenha Email habilitado e confirme que Email confirmations está ativado.
+5. Configure SMTP próprio se quiser entrega de e-mails de produção mais confiável; o serviço padrão pode ter limites.
+
+PASSO 4 — Google
+1. Abra Authentication > Providers > Google e habilite o provedor.
+2. Crie um OAuth Client ID do tipo Web no Google Cloud Console.
+3. Cadastre o domínio do site em Authorized JavaScript origins.
+4. Copie a Callback URL mostrada pelo Supabase para Authorized redirect URIs no Google.
+5. Cole Client ID e Client Secret no painel Supabase (NUNCA no HTML/JS do site).
+6. Salve e teste o botão Google.
+
+PASSO 5 — Apple
+1. É necessário configurar Sign in with Apple no Apple Developer.
+2. Crie/associe App ID e Services ID, configure domínio e retorno indicados pelo Supabase.
+3. Cadastre Services ID e segredo no provedor Apple dentro do Supabase.
+4. Salve e teste em um domínio HTTPS publicado.
+
+FUNCIONAMENTO E LIMITES
+- Cadastro por e-mail: nome, e-mail, telefone opcional e senha; exige confirmação de e-mail quando habilitada.
+- Telefone é salvo como dado de contato; não há verificação por SMS neste pacote.
+- Foto de perfil: o usuário adiciona depois de confirmar a conta, dentro de Minha conta. Limite de 3 MB, JPG/PNG/WebP.
+- Google e Apple dependem das credenciais e URLs configuradas nos painéis dos provedores.
+- As senhas são gerenciadas pelo Supabase Auth; o projeto não armazena senha em tabela própria.
+- Perfis usam políticas RLS para que cada pessoa leia/edite somente o próprio registro.
+- O bucket de fotos é público para permitir exibição das imagens; gravação e alteração são limitadas à pasta do próprio usuário. Não envie documentos ou imagens sensíveis.
+- A área administrativa, pedidos, pagamentos e estoque não fazem parte deste sistema de contas.
+
+TESTE LOCAL
+Abra o site por um servidor local (não apenas file://), por exemplo Live Server. OAuth e confirmação de e-mail precisam de URLs de retorno permitidas e normalmente HTTPS em produção.
+
+Documentação oficial:
+https://supabase.com/docs/guides/auth
+https://supabase.com/docs/guides/auth/social-sign-in/auth-google
+https://supabase.com/docs/guides/auth/social-sign-in/auth-apple
+
+
+ATUALIZAÇÃO — CORREÇÕES DE INTERFACE
+-----------------------------------
+- O tema inicial agora é escuro quando a pessoa ainda não escolheu um tema.
+- Se a pessoa já tiver escolhido claro ou escuro, essa preferência continua salva.
+- Ajustamos espaçamento de letras, títulos, campos e botões para melhorar a leitura em celular.
+- A tela de login agora diferencia biblioteca não carregada, configuração ausente e configuração inválida.
+
+SOBRE O AVISO MOSTRADO NA TELA
+------------------------------
+A mensagem "Falta conectar o Supabase" aparece porque supabase-config.js ainda contém textos de exemplo
+("COLE_A_URL..." e "COLE_A_CHAVE..."). Isso não é uma falha de senha nem um erro retornado pelo
+banco: significa que o projeto Supabase ainda não foi ligado ao site. Para ativar login real, você
+precisa criar/abrir seu projeto Supabase e inserir a Project URL e a chave publicável (publishable/anon).
+Nunca coloque a chave service_role ou segredos de OAuth no site.
+
+ATUALIZAÇÃO — CORREÇÃO DA CONFIGURAÇÃO E INTERFACE
+--------------------------------------------------
+- supabase-config.js foi consolidado em um único objeto de configuração.
+- A Project URL foi normalizada para a URL raiz https://<projeto>.supabase.co,
+  sem o sufixo /rest/v1/, que não deve ser usado como URL base do cliente Supabase.
+- A chave publicável sb_publishable_ foi preservada.
+- O botão circular de conta foi substituído por ENTRAR nas páginas públicas.
+- O botão Apple recebeu um ícone SVG visível.
+
+Ainda é necessário confirmar no painel Supabase:
+1. Authentication > URL Configuration: adicionar o domínio publicado da HCASE em Site URL
+   e Redirect URLs (incluindo https://SEU-SITE/**).
+2. Authentication > Sign In / Providers: ativar Google e Apple e preencher as credenciais OAuth.
+Ajustes de arquivo não ativam os provedores automaticamente.

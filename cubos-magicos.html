@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050505">
+<title>Cubos Mágicos | HCASE</title><meta name="description" content="Explore a coleção de cubos mágicos da HCASE.">
+<script>try{if(localStorage.getItem('hcase-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<style>
+.cube-hero{position:relative;min-height:570px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 76% 48%,rgba(220,232,245,.12),transparent 42%),linear-gradient(115deg,#08090b,#11151a 58%,#08090b)}
+.cube-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.9),transparent 72%);pointer-events:none}
+.cube-hero .hero-content{position:relative;z-index:2;max-width:650px;padding:90px 7%}
+.cube-hero h1{max-width:650px}.cube-hero h1 span{color:#dce6f0;text-shadow:0 0 34px rgba(220,235,250,.2)}
+.cube-hero-art{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(43%,540px);max-height:470px;object-fit:contain;filter:drop-shadow(0 25px 55px rgba(190,215,240,.18));animation:cubeFloat 7s ease-in-out infinite}
+@keyframes cubeFloat{0%,100%{transform:translateY(-50%) rotate(-3deg)}50%{transform:translateY(calc(-50% - 13px)) rotate(2deg)}}
+.cube-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:42px}
+.cube-item{position:relative;overflow:hidden;min-height:310px;border-radius:25px;border:1px solid var(--border);background:var(--glass);display:flex;align-items:center;justify-content:center;padding:22px;transition:transform .45s,border-color .45s,box-shadow .45s}
+.cube-item:hover{transform:translateY(-8px);border-color:rgba(220,235,250,.38);box-shadow:0 25px 65px rgba(180,210,240,.1)}
+.cube-item img{width:100%;height:280px;object-fit:contain;transition:transform .6s;filter:drop-shadow(0 18px 28px rgba(0,0,0,.25))}.cube-item:hover img{transform:scale(1.055)}
+.cube-note{margin-top:30px;padding:25px 28px;border-radius:22px;border:1px solid var(--border);background:var(--glass);color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:760px){.cube-hero{min-height:650px;align-items:flex-start}.cube-hero .hero-content{padding:70px 7% 260px}.cube-hero-art{width:78%;height:280px;right:4%;top:auto;bottom:8px;transform:none;max-height:280px}.cube-gallery{grid-template-columns:1fr;gap:16px}.cube-item{min-height:270px}.cube-item img{height:235px}}
+</style>
+</head><body class="loading">
+<div class="intro" id="intro"><div class="intro-content"><div class="intro-logo">H<span>CASE</span></div><div class="intro-line"></div><div class="intro-caption">O SEU LUGAR</div><div class="inner-loading-label"><span></span> CARREGANDO...</div></div></div>
+<nav class="navbar"><a href="index.html" class="logo">H<span>CASE</span></a><div class="nav-links" id="navLinks"><a href="index.html" data-page="inicio">Início</a><a href="produtos.html" data-page="produtos">Produtos</a><a href="anime.html" data-page="anime">Action Figures</a><a href="funko-pops.html" data-page="funko">Funko Pops</a><a href="games.html" data-page="games">Games</a><a href="cubos-magicos.html" data-page="cubos">Cubos Mágicos</a><a href="sobre.html" data-page="sobre">Sobre</a></div><div class="nav-actions"><a class="account-link" id="accountNavLink" href="auth.html">ENTRAR</a><button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☀</button><a class="nav-cta" href="https://www.instagram.com/hcase.presentes/" target="_blank" rel="noopener">Fale conosco ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button></div></nav>
+<button class="back-button" type="button" id="backButton"><span aria-hidden="true">←</span> Voltar</button>
+<header class="cube-hero"><div class="hero-content reveal"><div class="eyebrow">LÓGICA • VELOCIDADE • CRIATIVIDADE</div><h1>Cubos <span>Mágicos.</span></h1><p>Um desafio para a mente. Descubra os modelos, explore cada detalhe e encontre seu próximo cubo favorito.</p><a href="#colecao-cubos" class="button">Explorar coleção <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></a></div><img class="cube-hero-art" src="https://i.ibb.co/847RTzB2/IMG-0331.webp" alt="Cubo mágico em destaque"></header>
+<section class="section" id="colecao-cubos"><div class="container"><div class="heading reveal"><div class="eyebrow">VITRINE HCASE</div><h2>Gire. Pense. Resolva.</h2><p>Confira alguns modelos de cubos mágicos. As imagens são exemplos da coleção; consulte a HCASE para confirmar modelos e disponibilidade.</p></div>
+<div class="cube-gallery">
+<a class="cube-item glass reveal" href="https://i.ibb.co/1hnvPHB/IMG-0335.png" target="_blank" rel="noopener"><img src="https://i.ibb.co/1hnvPHB/IMG-0335.png" alt="Modelo de cubo mágico 1" loading="lazy"></a>
+<a class="cube-item glass reveal" href="https://i.ibb.co/p6cMKc67/IMG-0336.png" target="_blank" rel="noopener"><img src="https://i.ibb.co/p6cMKc67/IMG-0336.png" alt="Modelo de cubo mágico 2" loading="lazy"></a>
+<a class="cube-item glass reveal" href="https://i.ibb.co/yFkqrqK6/IMG-0338.png" target="_blank" rel="noopener"><img src="https://i.ibb.co/yFkqrqK6/IMG-0338.png" alt="Modelo de cubo mágico 3" loading="lazy"></a>
+</div><div class="cube-note reveal">Toque em qualquer imagem para ampliá-la. Para consultar preços, modelos disponíveis e novidades, fale diretamente com a HCASE.</div>
+</div></section>
+<section class="section"><div class="container"><div class="contact-card glass reveal"><div class="eyebrow">SEU PRÓXIMO DESAFIO</div><h2>Qual vai ser o seu próximo cubo?</h2><p>Chame a HCASE e consulte os modelos disponíveis.</p><a class="button solid" href="https://www.instagram.com/hcase.presentes/" target="_blank" rel="noopener">Veja no Instagram ↗</a></div></div></section>
+<footer><div class="container"><div class="footer-main"><div class="footer-brand"><a href="index.html" class="logo">H<span>CASE</span></a><p>Tecnologia, estilo e personalidade.</p></div><div class="footer-links"><a href="index.html">Início</a><a href="produtos.html">Produtos</a><a href="anime.html">Action Figures</a><a href="funko-pops.html">Funko Pops</a><a href="games.html">Games</a><a href="cubos-magicos.html">Cubos Mágicos</a><a href="sobre.html">Sobre</a><a href="https://www.instagram.com/hcase.presentes/" target="_blank" rel="noopener">Instagram ↗</a></div><div class="footer-location"><div class="eyebrow">NOSSA LOCALIZAÇÃO</div><h3>Shopping D</h3><p>Av. Cruzeiro do Sul, 1100 — Canindé<br>São Paulo — SP, 03033-020</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+D+Av.+Cruzeiro+do+Sul+1100+Caninde+Sao+Paulo+SP" target="_blank" rel="noopener">Ver localização ↗</a></div></div><div class="footer-bottom"><span>© 2026 HCASE — ALL RIGHTS RESERVED</span><span>Feito com atenção aos detalhes.</span></div></div></footer>
+<script src="script.js"></script><script>document.querySelectorAll('.nav-links a').forEach(a=>{if(a.dataset.page==='cubos')a.classList.add('active')})</script>
+</body></html>

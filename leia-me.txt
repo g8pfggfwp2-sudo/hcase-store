@@ -1,0 +1,49 @@
+HCASE — SITE COM VÁRIAS PÁGINAS
+
+ARQUIVOS:
+- index.html: página inicial
+- produtos.html: página de produtos
+- anime.html: página Action Figures e Animes
+- funko-pops.html: página Funko Pops
+- games.html: página Games
+- sobre.html: página Sobre
+- style.css: estilo compartilhado
+- script.js: intro, menu, tema e animações
+
+COMO USAR NO ACODE:
+1. Extraia o ZIP para uma pasta chamada HCASE.
+2. Abra a pasta no Acode.
+3. Abra index.html para visualizar a página inicial.
+4. Mantenha TODOS os arquivos juntos na mesma pasta.
+
+COMO PUBLICAR:
+Envie a pasta inteira do site para a hospedagem (não envie só o index.html).
+O arquivo inicial deve continuar se chamando index.html.
+
+OBSERVAÇÃO:
+O HTML original enviado não continha um componente de slides/carrossel. As intros cinematográficas foram mantidas e compartilhadas entre as páginas. Não inventei slides com imagens que não foram fornecidas.
+
+
+IMAGENS ADICIONADAS
+As imagens das páginas Anime, Games e Sobre/HCASE foram ligadas pelos links diretos do ImgBB enviados pelo responsável. É necessário manter conexão com a internet para carregá-las.
+
+Atualização: a página Produtos inclui exemplos de capinhas e smartwatches; a página Games inclui exemplos de controles PlayStation e Xbox. Mantenha todos os arquivos juntos ao publicar.
+
+
+Atualização Funko Pops: a navegação agora inclui a página funko-pops.html, com capa Star Wars e quatro imagens de exemplo clicáveis. A imagem de capa usa um endereço oficial da Funko; as quatro imagens de exemplo usam os links ImgBB enviados.
+
+Localização no rodapé: Shopping D, Av. Cruzeiro do Sul, 1100 — Canindé, São Paulo — SP, 03033-020, com link para o Google Maps.
+
+Nova página: cubos-magicos.html — Cubos Mágicos.
+
+
+EDIÇÃO ICE SILVER — CINEMATIC EXPERIENCE
+- Camadas de luz ambiente e textura cinematográfica em alta resolução.
+- Reflexos animados em heros, vitrines, cards e painéis.
+- Intro principal aprimorada com profundidade, órbitas, feixes e brilho tipográfico.
+- Efeitos responsivos e respeito à preferência por movimento reduzido.
+- Mantenha a pasta images completa: ela contém a textura visual usada pelo site.
+
+
+SISTEMA DE CONTAS
+Consulte LEIA-ME-AUTENTICACAO.txt para conectar login, cadastro, Google, Apple e fotos de perfil via Supabase.

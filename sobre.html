@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Sobre | HCASE</title>
+<meta name="description" content="Conheça a proposta e a identidade da HCASE.">
+<script>try{if(localStorage.getItem('hcase-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<div class="intro" id="intro"><div class="intro-content"><div class="intro-logo">H<span>CASE</span></div><div class="intro-line"></div><div class="intro-caption">O SEU LUGAR</div><div class="inner-loading-label"><span></span> CARREGANDO...</div></div></div>
+
+<nav class="navbar">
+ <a href="index.html" class="logo">H<span>CASE</span></a>
+ <div class="nav-links" id="navLinks">
+  <a href="index.html" data-page="inicio">Início</a>
+  <a href="produtos.html" data-page="produtos">Produtos</a>
+  <a href="anime.html" data-page="anime">Action Figures</a>
+  <a href="funko-pops.html" data-page="funko">Funko Pops</a>
+  <a href="games.html" data-page="games">Games</a>
+  <a href="cubos-magicos.html" data-page="cubos">Cubos Mágicos</a>
+  <a href="sobre.html" data-page="sobre">Sobre</a>
+ </div>
+ <div class="nav-actions">
+  <a class="account-link" id="accountNavLink" href="auth.html">ENTRAR</a><button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☀</button>
+  <a class="nav-cta" href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl" target="_blank" rel="noopener">Fale conosco <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+ </div>
+</nav>
+<button class="back-button" type="button" id="backButton"><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></span> Voltar</button>
+
+
+<header class="hero about-hero"><div class="hero-art brand-mark"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxqkoCyZXnXyj-gpZVq_oVXauolRYqCrI1OawtLhQwuw&s" alt="Símbolo H da HCASE"></div><div class="hero-content reveal"><div class="eyebrow">CONHEÇA NOSSA MARCA</div><h1>Sobre a<span> HCASE.</span></h1><p>Mais que produtos. Uma experiência construída com atenção aos detalhes.</p><a href="#nossa-proposta" class="button">Conhecer a HCASE <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></a></div></header>
+<section class="section" id="nossa-proposta"><div class="container about-grid">
+<div class="about-copy reveal"><div class="eyebrow">NOSSA PROPOSTA</div><h2>Tecnologia, estilo e personalidade.</h2><p>A HCASE reúne tecnologia, acessórios e produtos para diferentes estilos. Nossa proposta é oferecer opções que façam sentido para o seu dia a dia, com atenção aos detalhes e à experiência de compra.</p></div>
+<div class="about-panel glass reveal"><h3>O que você encontra aqui</h3><div class="about-point"><b>01</b><p>Acessórios para celular e tecnologia.</p></div><div class="about-point"><b>02</b><p>Produtos e figuras do universo anime.</p></div><div class="about-point"><b>03</b><p>Itens para quem gosta de games.</p></div></div>
+</div></section>
+
+
+<footer><div class="container">
+ <div class="footer-main"><div class="footer-brand"><a href="index.html" class="logo">H<span>CASE</span></a><p>Tecnologia, estilo e personalidade.</p></div>
+ <div class="footer-links"><a href="index.html">Início</a><a href="produtos.html">Produtos</a><a href="anime.html">Action Figures</a><a href="funko-pops.html">Funko Pops</a><a href="games.html">Games</a><a href="cubos-magicos.html">Cubos Mágicos</a><a href="sobre.html">Sobre</a><a href="https://www.instagram.com/hcase.presentes?lqvp=cjVhY2RuaG1ybWZl" target="_blank" rel="noopener">Instagram <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div><div class="footer-location"><div class="eyebrow">NOSSA LOCALIZAÇÃO</div><h3>Shopping D</h3><p>Av. Cruzeiro do Sul, 1100 — Canindé<br>São Paulo — SP, 03033-020</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+D+Av.+Cruzeiro+do+Sul+1100+Caninde+Sao+Paulo+SP" target="_blank" rel="noopener">Ver localização <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+ <div class="footer-bottom"><span>© 2026 HCASE — ALL RIGHTS RESERVED</span><span>Feito com atenção aos detalhes.</span></div>
+</div></footer>
+<script src="script.js"></script>
+<script>document.querySelectorAll('.nav-links a').forEach(a=>{if(a.dataset.page==='sobre')a.classList.add('active')})</script>
+</body></html>
