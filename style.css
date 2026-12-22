@@ -451,3 +451,98 @@ html.light-mode .account-link{color:#202833;border-color:rgba(40,50,65,.28);back
     transition: none;
   }
 }
+
+/* HCASE — INTRO CINEMATIC */
+
+.intro-main {
+  background: #030405;
+}
+
+.intro-main:before {
+  animation-duration: 4s !important;
+  filter: saturate(1.25);
+}
+
+.intro-main .intro-panels i {
+  animation-duration: .9s !important;
+  box-shadow:
+    inset 0 0 55px rgba(210,225,245,.12),
+    0 0 28px rgba(190,215,250,.12);
+}
+
+.intro-main .intro-panels i:nth-child(2) { animation-delay: .08s; }
+.intro-main .intro-panels i:nth-child(3) { animation-delay: .16s; }
+.intro-main .intro-panels i:nth-child(4) { animation-delay: .24s; }
+.intro-main .intro-panels i:nth-child(5) { animation-delay: .32s; }
+.intro-main .intro-panels i:nth-child(6) { animation-delay: .4s; }
+
+.intro-main .intro-beam {
+  animation-duration: 2.8s !important;
+  filter: blur(1px) brightness(1.6);
+}
+
+.intro-main .intro-main-content {
+  animation: main-content-arrive .85s .1s both !important;
+}
+
+.intro-main .intro-overline {
+  animation: micro-fade .4s .2s forwards;
+}
+
+.intro-main .intro-main-logo {
+  animation:
+    logo-focus .85s .25s cubic-bezier(.16,1,.3,1) forwards,
+    logo-breathe 4s 1.2s ease-in-out infinite !important;
+  text-shadow:
+    0 0 18px rgba(255,255,255,.5),
+    0 0 55px rgba(205,225,255,.4),
+    0 0 110px rgba(190,210,240,.25);
+}
+
+.intro-main .intro-main-rule {
+  animation: rule-expand .65s .8s ease forwards;
+  box-shadow:
+    0 0 14px rgba(255,255,255,.95),
+    0 0 42px rgba(205,225,255,.65);
+}
+
+.intro-main .intro-main-tagline {
+  animation: micro-fade .45s 1s forwards;
+}
+
+.intro-main .intro-build {
+  margin-top: 42px;
+  animation: micro-fade .4s 1.1s forwards;
+}
+
+.intro-main .intro-build-track i {
+  animation: build-progress 1.65s 1.25s cubic-bezier(.2,.7,.2,1) forwards !important;
+  box-shadow:
+    0 0 12px #fff,
+    0 0 32px rgba(200,220,255,.9);
+}
+
+.intro-main .intro-corner,
+.intro-main .intro-main-footer {
+  animation: micro-fade .4s .8s forwards;
+}
+
+.intro-main .intro-orbit {
+  animation-duration: 9s;
+  box-shadow:
+    0 0 45px rgba(230,240,255,.15),
+    0 0 150px rgba(190,215,255,.13),
+    inset 0 0 100px rgba(230,240,255,.09);
+}
+
+.intro-main.hide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+@media (max-width: 600px) {
+  .intro-main .intro-build {
+    margin-top: 32px;
+  }
+}
